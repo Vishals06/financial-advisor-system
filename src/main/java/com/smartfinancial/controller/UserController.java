@@ -1,0 +1,27 @@
+package com.smartfinancial.controller;
+
+import org.springframework.web.bind.annotation.*;
+
+import com.smartfinancial.dto.UserRegistrationRequest;
+import com.smartfinancial.dto.UserResponse;
+import com.smartfinancial.service.UserService;
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @PostMapping("/register")
+    public UserResponse registerUser(
+           @Valid @RequestBody UserRegistrationRequest request) {
+
+        return userService.registerUser(request);
+    }
+
+}
