@@ -1,27 +1,109 @@
 package com.smartfinancial.config;
 
+/*
+=========================================================
+CLASS: SecurityConfig
+
+PURPOSE:
+Configures Spring Security to use JWT Authentication.
+
+FLOW:
+
+Request
+   │
+   ▼
+JwtAuthenticationFilter
+   │
+   ▼
+Spring Security
+   │
+   ▼
+Controller
+=========================================================
+*/
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import com.smartfinancial.security.JwtAuthenticationFilter;
 
 @Configuration
 public class SecurityConfig {
 
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
+
+    
+
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
             .csrf(csrf -> csrf.disable())
+
+            .sessionManagement(session ->
+                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
             .authorizeHttpRequests(auth -> auth
+                
+      /*           =========================================================
+SECURITY CONFIGURATION
+
+PURPOSE:
+Defines which API endpoints are publicly accessible.
+
+PUBLIC ENDPOINTS:
+- /api/users/register
+- /api/users/login
+- /error
+
+PROTECTED ENDPOINTS:
+All other APIs require authentication.
+
+NOTE:
+CSRF is disabled because we are currently testing
+REST APIs using Postman.
+
+INTERVIEW KEYWORDS:
+SecurityFilterChain
+requestMatchers()
+permitAll()
+CSRF
+=========================================================
+*/
+                
                 .requestMatchers(
-                "/api/users/register",
-                "/error"
-        ).permitAll()
-                .anyRequest().authenticated()
-            )
-            .formLogin(form -> form.disable());
+                            "/api/users/register",
+                            "/api/users/login"
+                    ).permitAll()
+                    .anyRequest().authenticated())
+
+            .httpBasic(Customizer.withDefaults());
+
+        http.addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
+    }
+
+    @Bean
+    AuthenticationManager authenticationManager(
+            AuthenticationConfiguration configuration)
+            throws Exception {
+
+        return configuration.getAuthenticationManager();
     }
 }
