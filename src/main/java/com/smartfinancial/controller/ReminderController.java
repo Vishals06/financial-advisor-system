@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import com.smartfinancial.dto.CalendarReminderResponse;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/reminders")
@@ -21,7 +22,7 @@ public class ReminderController {
 
     @PostMapping
     public ReminderResponse addReminder(Authentication authentication,
-                                        @RequestBody ReminderRequest request) {
+                                       @Valid @RequestBody ReminderRequest request) {
 
         return reminderService.addReminder(authentication.getName(), request);
     }

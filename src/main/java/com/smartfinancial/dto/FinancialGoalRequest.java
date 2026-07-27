@@ -3,12 +3,27 @@ package com.smartfinancial.dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import jakarta.validation.constraints.*;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Future;
+
 public class FinancialGoalRequest {
 
-    private String goalName;
-    private BigDecimal targetAmount;
-    private BigDecimal currentAmount;
-    private LocalDate targetDate;
+   @NotBlank(message = "Goal name is required")
+private String goalName;
+
+@NotNull(message = "Target amount is required")
+@Positive
+private BigDecimal targetAmount;
+
+@NotNull(message = "Current amount is required")
+@PositiveOrZero
+private BigDecimal currentAmount;
+
+@NotNull(message = "Target date is required")
+@Future(message = "Target date must be a future date")
+private LocalDate targetDate;
 
     public String getGoalName() {
         return goalName;

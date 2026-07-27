@@ -5,12 +5,29 @@ import java.time.LocalDate;
 
 import com.smartfinancial.entity.TransactionType;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Positive;
+
 public class IncomeExpenseRequest {
 
-    private TransactionType transactionType;
-    private String category;
+   
+   @NotNull(message = "Amount is required")
+    @Positive(message = "Amount must be greater than 0")
     private BigDecimal amount;
+
+    @NotBlank(message = "Category is required")
+    private String category;
+
+    @NotBlank(message = "Description is required")
     private String description;
+
+    @NotNull(message = "Transaction type is required")
+    private TransactionType transactionType;
+
+    @NotNull(message = "Transaction date is required")
+    @PastOrPresent(message = "Transaction date cannot be in the future")
     private LocalDate transactionDate;
 
     public TransactionType getTransactionType() {

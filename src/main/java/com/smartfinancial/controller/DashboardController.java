@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.smartfinancial.dto.DashboardResponse;
 import com.smartfinancial.service.DashboardService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/dashboard")
@@ -19,7 +20,7 @@ public class DashboardController {
     }
 
     @GetMapping
-    public DashboardResponse getDashboard(Authentication authentication) {
+  public DashboardResponse getDashboard(Authentication authentication) {
 
         return dashboardService.getDashboard(authentication.getName());
 

@@ -2,13 +2,23 @@ package com.smartfinancial.dto;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 public class ReminderRequest {
 
-    private String title;
-    private BigDecimal amount;
-    private LocalDate dueDate;
-    private String type;
+  @NotBlank(message = "Title is required")
+private String title;
+
+@NotNull(message = "Amount is required")
+@Positive(message = "Amount must be greater than zero")
+private BigDecimal amount;
+
+@NotNull(message = "Due date is required")
+private LocalDate dueDate;
+
+@NotBlank(message = "Type is required")
+private String type;
 
     public ReminderRequest() {
     }

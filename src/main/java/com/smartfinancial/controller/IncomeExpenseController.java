@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import com.smartfinancial.dto.IncomeExpenseRequest;
 import com.smartfinancial.entity.IncomeExpense;
 import com.smartfinancial.service.IncomeExpenseService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/transactions")
@@ -23,7 +24,7 @@ public class IncomeExpenseController {
 
     @PostMapping
     public IncomeExpense addTransaction(
-            @RequestBody IncomeExpenseRequest request,
+           @Valid @RequestBody IncomeExpenseRequest request,
             Authentication authentication) {
 
         return incomeExpenseService.addTransaction(

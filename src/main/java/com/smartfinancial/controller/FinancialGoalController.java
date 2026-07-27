@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import com.smartfinancial.dto.FinancialGoalRequest;
 import com.smartfinancial.entity.FinancialGoal;
 import com.smartfinancial.service.FinancialGoalService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/goals")
@@ -21,7 +22,7 @@ public class FinancialGoalController {
 
     @PostMapping
     public FinancialGoal addGoal(
-            @RequestBody FinancialGoalRequest request,
+           @Valid @RequestBody FinancialGoalRequest request,
             Authentication authentication) {
 
         return financialGoalService.addGoal(request, authentication.getName());
