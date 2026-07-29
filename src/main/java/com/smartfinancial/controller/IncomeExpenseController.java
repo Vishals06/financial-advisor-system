@@ -2,6 +2,7 @@ package com.smartfinancial.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -51,4 +52,18 @@ public class IncomeExpenseController {
 
         return "Transaction Deleted Successfully";
     }
+
+
+@PutMapping("/{id}")
+public ResponseEntity<IncomeExpense> updateTransaction(
+        @PathVariable Long id,
+        @RequestBody @Valid IncomeExpenseRequest request) {
+
+    IncomeExpense updatedTransaction =
+            incomeExpenseService.updateTransaction(id, request);
+
+    return ResponseEntity.ok(updatedTransaction);
+}
+
+
 }

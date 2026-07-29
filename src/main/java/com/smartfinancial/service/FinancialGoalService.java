@@ -14,4 +14,8 @@ public interface FinancialGoalService {
 
     void deleteGoal(Long goalId, String email);
 
+    public FinancialGoal updateGoal(Long id,
+                                FinancialGoalRequest request,
+                                String email);
+
 }

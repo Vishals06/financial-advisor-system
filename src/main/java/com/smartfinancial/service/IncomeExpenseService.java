@@ -12,4 +12,6 @@ public interface IncomeExpenseService {
     List<IncomeExpense> getAllTransactions(String email);
 
     void deleteTransaction(Long transactionId, String email);
+
+    IncomeExpense updateTransaction(Long id, IncomeExpenseRequest request);
 }

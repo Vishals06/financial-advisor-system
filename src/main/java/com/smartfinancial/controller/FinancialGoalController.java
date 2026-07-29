@@ -43,4 +43,14 @@ public class FinancialGoalController {
 
         return "Goal Deleted Successfully";
     }
+
+
+    @PutMapping("/{id}")
+public FinancialGoal updateGoal(
+        @PathVariable Long id,
+        @Valid @RequestBody FinancialGoalRequest request,
+        Authentication authentication) {
+
+    return financialGoalService.updateGoal(id, request, authentication.getName());
+}
 }

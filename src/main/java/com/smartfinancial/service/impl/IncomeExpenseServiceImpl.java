@@ -74,4 +74,23 @@ public class IncomeExpenseServiceImpl implements IncomeExpenseService {
 
         incomeExpenseRepository.delete(transaction);
     }
+
+
+@Override
+public IncomeExpense updateTransaction(Long id, IncomeExpenseRequest request){
+
+    IncomeExpense transaction = incomeExpenseRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Transaction not found"));
+
+    transaction.setAmount(request.getAmount());
+    transaction.setCategory(request.getCategory());
+    transaction.setDescription(request.getDescription());
+    transaction.setTransactionDate(request.getTransactionDate());
+    transaction.setTransactionType(request.getTransactionType());
+
+    return incomeExpenseRepository.save(transaction);
+}
+
+
+
 }

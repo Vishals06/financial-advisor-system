@@ -1,0 +1,29 @@
+body{
+    background:#f4f7fb;
+}
+
+.main-content{
+    min-height:100vh;
+    margin-left:260px;
+    display:flex;
+    flex-direction:column;
+    transition:.3s;
+}
+
+.page-content{
+    padding:30px;
+    flex:1;
+    background:#f4f7fb;
+}
+
+@media(max-width:992px){
+
+.main-content{
+    margin-left:0;
+}
+
+.page-content{
+    padding:20px;
+}
+
+}

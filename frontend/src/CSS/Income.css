@@ -1,0 +1,139 @@
+.income-page{
+    padding:20px;
+    animation:fadeIn .5s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.income-header h2{
+    font-weight:700;
+    color:#198754;
+    margin-bottom:5px;
+}
+
+.income-header p{
+    color:#6c757d;
+    font-size:15px;
+}
+
+.income-card{
+    border:none;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+    background:#fff;
+}
+
+.income-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 35px rgba(0,0,0,.12);
+}
+
+.income-card .card-header{
+    border:none;
+    padding:15px 20px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.income-card .card-body{
+    padding:25px;
+}
+
+.form-label{
+    font-weight:600;
+    color:#495057;
+}
+
+.form-control{
+    border-radius:10px;
+    border:1px solid #ced4da;
+    padding:10px 14px;
+    transition:.3s;
+}
+
+.form-control:focus{
+    border-color:#198754;
+    box-shadow:0 0 0 .2rem rgba(25,135,84,.15);
+}
+
+.btn{
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.table{
+    margin-bottom:0;
+}
+
+.table thead th{
+    text-align:center;
+    vertical-align:middle;
+    font-weight:600;
+}
+
+.table tbody td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table tbody tr{
+    transition:.25s;
+}
+
+.table tbody tr:hover{
+    background:#f8f9fa;
+}
+
+.badge{
+    font-size:.8rem;
+    padding:8px 12px;
+    border-radius:20px;
+}
+
+.btn-warning,
+.btn-danger{
+    width:40px;
+    height:40px;
+    padding:0;
+    border-radius:50%;
+}
+
+.table-responsive{
+    border-radius:12px;
+}
+
+@media (max-width:768px){
+
+    .income-card .card-body{
+        padding:18px;
+    }
+
+    .income-header h2{
+        font-size:26px;
+    }
+
+    .table{
+        font-size:14px;
+    }
+
+    .btn{
+        font-size:14px;
+    }
+
+}

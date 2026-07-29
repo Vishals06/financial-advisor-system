@@ -1,0 +1,33 @@
+.react-calendar__month-view__days__day--weekend {
+    color: inherit !important;
+}
+
+/* Pending / Upcoming / Overdue */
+.react-calendar__tile.pending-date {
+    background: #dc3545 !important;
+    color: black !important;
+    border-radius: 50% !important;
+}
+
+.react-calendar__tile.pending-date:hover,
+.react-calendar__tile.pending-date:focus {
+    background: #dc3545 !important;
+}
+
+/* Paid */
+.react-calendar__tile.paid-date {
+    background: #198754 !important;
+    color: black !important;
+    border-radius: 50% !important;
+}
+
+.react-calendar__tile.paid-date:hover,
+.react-calendar__tile.paid-date:focus {
+    background: #198754 !important;
+}
+
+.react-calendar__tile.pending-date abbr,
+.react-calendar__tile.paid-date abbr {
+    color: black !important;
+    font-weight: bold;
+}

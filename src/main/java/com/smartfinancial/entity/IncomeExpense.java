@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 import jakarta.persistence.*;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 @Entity
 @Table(name = "income_expense")
 public class IncomeExpense {
@@ -14,9 +15,10 @@ public class IncomeExpense {
     @Column(name = "transaction_id")
     private Long transactionId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+     @ManyToOne(fetch = FetchType.LAZY)
+     @JoinColumn(name = "user_id")
+     @JsonIgnore
+     private User user;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "transaction_type", nullable = false)

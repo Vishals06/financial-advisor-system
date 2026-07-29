@@ -66,4 +66,29 @@ public class FinancialGoalServiceImpl implements FinancialGoalService {
 
         financialGoalRepository.delete(goal);
     }
+
+
+
+@Override
+public FinancialGoal updateGoal(Long goalId, FinancialGoalRequest request, String email) {
+
+    User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+    FinancialGoal goal = financialGoalRepository.findById(goalId)
+            .orElseThrow(() -> new RuntimeException("Goal not found"));
+
+    if (!goal.getUser().getUserId().equals(user.getUserId())) {
+        throw new RuntimeException("Unauthorized");
+    }
+
+    goal.setGoalName(request.getGoalName());
+    goal.setTargetAmount(request.getTargetAmount());
+    goal.setCurrentAmount(request.getCurrentAmount());
+    goal.setTargetDate(request.getTargetDate());
+
+    return financialGoalRepository.save(goal);
+}
+
+
 }

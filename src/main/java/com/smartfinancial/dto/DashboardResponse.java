@@ -8,15 +8,12 @@ public class DashboardResponse {
     private BigDecimal totalExpense;
     private BigDecimal balance;
 
-    public DashboardResponse() {
-    }
+    private int healthScore;
+    private int goalCount;
+    private int notificationCount;
+    private int reminderCount;
 
-    public DashboardResponse(BigDecimal totalIncome,
-                             BigDecimal totalExpense,
-                             BigDecimal balance) {
-        this.totalIncome = totalIncome;
-        this.totalExpense = totalExpense;
-        this.balance = balance;
+    public DashboardResponse() {
     }
 
     public BigDecimal getTotalIncome() {
@@ -41,5 +38,37 @@ public class DashboardResponse {
 
     public void setBalance(BigDecimal balance) {
         this.balance = balance;
+    }
+
+    public int getHealthScore() {
+        return healthScore;
+    }
+
+    public void setHealthScore(int healthScore) {
+        this.healthScore = healthScore;
+    }
+
+    public int getGoalCount() {
+        return goalCount;
+    }
+
+    public void setGoalCount(int goalCount) {
+        this.goalCount = goalCount;
+    }
+
+    public int getNotificationCount() {
+        return notificationCount;
+    }
+
+    public void setNotificationCount(int notificationCount) {
+        this.notificationCount = notificationCount;
+    }
+
+    public int getReminderCount() {
+        return reminderCount;
+    }
+
+    public void setReminderCount(int reminderCount) {
+        this.reminderCount = reminderCount;
     }
 }

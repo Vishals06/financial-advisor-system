@@ -1,0 +1,113 @@
+ .notification-page{
+    padding:20px;
+    animation:fadeIn .5s ease-in-out;
+}
+
+
+.notification-header h2{
+    font-weight:700;
+    color:#0d6efd;
+    margin-bottom:5px;
+}
+
+.notification-header p{
+    color:#6c757d;
+    font-size:15px;
+}
+
+.notification-card{
+    border:none;
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.notification-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 35px rgba(0,0,0,.12);
+}
+
+.notification-card .card-header{
+    border:none;
+    padding:15px 20px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.notification-card .card-body{
+    padding:25px;
+}
+
+.table{
+    margin-bottom:0;
+}
+
+.table thead th{
+    text-align:center;
+    vertical-align:middle;
+    font-weight:600;
+}
+
+.table tbody td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table tbody tr{
+    transition:.25s;
+}
+
+.table tbody tr:hover{
+    background:#f8f9fa;
+}
+
+.badge{
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:.8rem;
+    font-weight:600;
+}
+
+.btn{
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btn-success,
+.btn-danger{
+    width:40px;
+    height:40px;
+    padding:0;
+    border-radius:50%;
+}
+
+.table-responsive{
+    border-radius:12px;
+}
+
+@media(max-width:768px){
+
+    .notification-card .card-body{
+        padding:18px;
+    }
+
+    .notification-header h2{
+        font-size:26px;
+    }
+
+    .table{
+        font-size:14px;
+    }
+
+    .btn{
+        font-size:14px;
+    }
+
+}
