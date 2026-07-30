@@ -1,33 +1,446 @@
-.react-calendar__month-view__days__day--weekend {
-    color: inherit !important;
+/* ==========================================================================
+   OVERRIDE STYLESHEET (calenderColor.css)
+   ========================================================================== */
+
+.fp-dashboard {
+  background: radial-gradient(circle at top left, #0d1527, #070a12 70%) !important;
+  color: #f8fafc !important;
+  min-height: 100vh;
+  padding: 1.4rem;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
-/* Pending / Upcoming / Overdue */
-.react-calendar__tile.pending-date {
-    background: #dc3545 !important;
-    color: black !important;
-    border-radius: 50% !important;
+.fp-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
 }
 
-.react-calendar__tile.pending-date:hover,
-.react-calendar__tile.pending-date:focus {
-    background: #dc3545 !important;
+.fp-page-title {
+  color: #ffffff !important;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
 }
 
-/* Paid */
-.react-calendar__tile.paid-date {
-    background: #198754 !important;
-    color: black !important;
-    border-radius: 50% !important;
+.fp-subtitle {
+  color: #94a3b8;
+  font-size: 0.92rem;
+  margin: 0;
 }
 
-.react-calendar__tile.paid-date:hover,
-.react-calendar__tile.paid-date:focus {
-    background: #198754 !important;
+.fp-user-profile {
+  display: flex;
+  align-items: center;
+  background: rgba(19, 27, 46, 0.8) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 0.4rem 0.75rem;
+  border-radius: 12px;
 }
 
-.react-calendar__tile.pending-date abbr,
-.react-calendar__tile.paid-date abbr {
-    color: black !important;
-    font-weight: bold;
+.fp-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #3b82f6;
 }
+
+.fp-card {
+  background: rgba(17, 24, 39, 0.9) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fp-card-large {
+  min-height: 250px;
+}
+
+.fp-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.65);
+}
+
+.card-accent-blue { border-top: 3px solid #3b82f6 !important; }
+.card-accent-green { border-top: 3px solid #10b981 !important; }
+.card-accent-purple { border-top: 3px solid #a855f7 !important; }
+.card-accent-indigo { border-top: 3px solid #6366f1 !important; }
+.card-accent-pink { border-top: 3px solid #ec4899 !important; }
+.card-accent-amber { border-top: 3px solid #f59e0b !important; }
+.card-accent-multi { border-top: 3px solid #06b6d4 !important; }
+
+.fp-card-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #f8fafc !important;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fp-hero-card {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.fp-hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.fp-pill {
+  display: inline-block;
+  padding: 0.32rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.2);
+  color: #7dd3fc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.45rem;
+}
+
+.fp-hero-content h3 {
+  color: #f8fafc;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.fp-hero-content p {
+  color: #cbd5e1;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.fp-hero-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.fp-action-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.fp-action-btn.primary {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.fp-action-btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.fp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.fp-stat-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fp-stat-label {
+  color: #64748b;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.fp-stat-card strong {
+  color: #f8fafc;
+  font-size: 1rem;
+}
+
+.fp-stat-card small {
+  color: #94a3b8;
+  font-size: 0.74rem;
+}
+
+.fp-calendar-wrapper .react-calendar {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  font-family: inherit !important;
+  color: #ffffff !important;
+}
+
+.fp-calendar-wrapper .react-calendar__navigation {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-radius: 8px !important;
+  height: 38px !important;
+  margin-bottom: 0.8rem !important;
+}
+
+.fp-calendar-wrapper .react-calendar__navigation button {
+  color: #cbd5e1 !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  background: none !important;
+}
+
+.fp-calendar-wrapper .react-calendar__navigation button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 6px;
+}
+
+.fp-calendar-wrapper .react-calendar__month-view__weekdays {
+  text-transform: uppercase !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  color: #64748b !important;
+  text-align: center !important;
+  margin-bottom: 0.4rem !important;
+}
+
+.fp-calendar-wrapper .react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none !important;
+}
+
+.fp-calendar-wrapper .react-calendar__month-view__days {
+  display: grid !important;
+  grid-template-columns: repeat(7, 1fr) !important;
+  gap: 6px !important;
+}
+
+.fp-calendar-wrapper .react-calendar__tile {
+  background: rgba(30, 41, 59, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 8px !important;
+  aspect-ratio: 1 !important;
+  padding: 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  color: #e2e8f0 !important;
+  font-size: 0.82rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.fp-calendar-wrapper .react-calendar__tile:enabled:hover {
+  background: rgba(51, 65, 85, 0.9) !important;
+  transform: translateY(-2px);
+}
+
+.fp-calendar-wrapper .react-calendar__tile.has-reminder-green {
+  background: rgba(6, 95, 70, 0.55) !important;
+  border: 1.5px solid #16a34a !important;
+  box-shadow: 0 0 12px rgba(22, 163, 74, 0.35) !important;
+  color: #f0fdf4 !important;
+}
+
+.fp-calendar-wrapper .react-calendar__tile.has-reminder-red {
+  background: rgba(127, 29, 29, 0.58) !important;
+  border: 1.5px solid #dc2626 !important;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.35) !important;
+  color: #fef2f2 !important;
+}
+
+.fp-calendar-wrapper .react-calendar__tile.has-reminder-blue {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border: 1.5px solid #3b82f6 !important;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.fp-calendar-wrapper .react-calendar__tile--active {
+  background: #2563eb !important;
+  border: 1.5px solid #60a5fa !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.5) !important;
+}
+
+.tile-tags-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.tile-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 0.58rem;
+  border-radius: 4px;
+  padding: 1px 2px;
+  font-weight: 600;
+}
+
+.tile-tag.green { background: rgba(6, 95, 70, 0.45); color: #86efac; }
+.tile-tag.red { background: rgba(127, 29, 29, 0.45); color: #fda4af; }
+.tile-tag.blue { background: rgba(59, 130, 246, 0.25); color: #60a5fa; }
+
+.metric-badge {
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.badge-red { border-left: 3px solid #ef4444 !important; }
+.badge-amber { border-left: 3px solid #f59e0b !important; }
+.badge-emerald { border-left: 3px solid #10b981 !important; }
+.badge-cyan { border-left: 3px solid #06b6d4 !important; }
+
+.text-cyan { color: #22d3ee !important; }
+.text-emerald { color: #34d399 !important; }
+
+.focus-card {
+  background: rgba(30, 41, 59, 0.65) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.focus-card:hover {
+  background: rgba(41, 55, 76, 0.8) !important;
+}
+
+.focus-card.focus-overdue {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+  background: rgba(239, 68, 68, 0.08) !important;
+}
+
+.focus-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.focus-icon-box.yellow { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.focus-icon-box.red { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+.focus-icon-box.blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+
+.fp-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn-quick-action {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.55rem 0.25rem;
+  border-radius: 8px;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.btn-pink { background: rgba(236, 72, 153, 0.2) !important; }
+.btn-pink:hover { background: #ec4899 !important; }
+
+.btn-purple { background: rgba(168, 85, 247, 0.2) !important; }
+.btn-purple:hover { background: #a855f7 !important; }
+
+.btn-blue { background: rgba(59, 130, 246, 0.2) !important; }
+.btn-blue:hover { background: #3b82f6 !important; }
+
+.fp-mini-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 140px;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.fp-mini-panel-wide {
+  min-height: 180px;
+  align-items: flex-start;
+  text-align: left;
+  padding-left: 1rem;
+}
+
+.fp-table-wrap {
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.fp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.fp-table th {
+  color: #64748b;
+  font-weight: 600;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fp-table td {
+  padding: 0.45rem 0;
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.fp-empty-state {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  padding: 0.8rem 0;
+}
+
+.bg-indigo-subtle {
+  background: rgba(99, 102, 241, 0.2) !important;
+  color: #818cf8 !important;
+}
+
+@media (max-width: 768px) {
+  .fp-header-top,
+  .fp-hero-content {
+    flex-direction: column;
+  }
+
+  .fp-stats-grid,
+  .fp-action-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fp-card {
+    padding: 0.9rem;
+  }
+}
+

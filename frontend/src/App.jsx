@@ -10,7 +10,7 @@ import Reports from "./pages/Reports/Reports";
 import Reminder from "./pages/Reminder/Reminder";
 import Notification from "./pages/Notification/Notification";
 import Investment from "./pages/Investment/Investment";
-import FinancialPlanner from "./pages/Planner/FinancialPlanner";
+import FinancialPlanner from "./pages/planner/FinancialPlanner";
 
 function App() {
   return (

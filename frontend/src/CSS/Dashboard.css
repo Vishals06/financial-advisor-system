@@ -1,97 +1,149 @@
-.container{
-    animation:fadeIn .5s ease;
+/* ==========================================================================
+   Dashboard Design Overrides & Contrast Fixes
+   ========================================================================== */
+
+/* Fix low-visibility muted text across dark background */
+.text-muted {
+    color: #cbd5e1 !important; /* High-contrast light slate gray */
 }
 
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+/* Card Base Styling */
+.dashboard-card {
+    border: 1px solid #1e293b !important;
+    border-radius: 16px !important;
+    background: #131b2e !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative;
+    overflow: hidden;
 }
 
-.dashboard-card{
-    border:none;
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    transition:.3s;
-    background:#fff;
+.dashboard-card:hover {
+    transform: translateY(-4px);
+    border-color: #334155 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
 }
 
-.dashboard-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 20px 45px rgba(0,0,0,.15);
+.dashboard-card .card-body {
+    padding: 1.5rem;
 }
 
-.dashboard-card .card-body{
-    padding:25px;
+.dashboard-card h6 {
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 0.03em;
+    font-size: 0.825rem;
+    text-transform: uppercase;
 }
 
-.dashboard-card h6{
-    font-weight:600;
-    color:#6c757d;
-}
-
-.dashboard-card h5{
-    font-weight:600;
+.dashboard-card h5 {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1.1rem;
 }
 
 .dashboard-card h1,
 .dashboard-card h2,
-.dashboard-card h3{
-    font-weight:700;
+.dashboard-card h3 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
 }
 
-.dashboard-card .btn{
-    border-radius:10px;
-    padding:10px 10px;
-    font-weight:400;
+/* Brightened Card Subtitles / Descriptions */
+.card-description {
+    color: #cbd5e1 !important;
+    font-size: 0.875rem;
 }
 
-.dashboard-card .btn:hover{
-    transform:scale(1.05);
+/* Financial Accent Classes */
+.text-success { color: #10b981 !important; }
+.text-danger { color: #ef4444 !important; }
+.text-primary { color: #3b82f6 !important; }
+.text-warning { color: #f59e0b !important; }
+
+/* Top Metric Solid Buttons Override */
+.dashboard-card .btn-success { background: #10b981 !important; color: #ffffff !important; border: none; }
+.dashboard-card .btn-danger { background: #ef4444 !important; color: #ffffff !important; border: none; }
+
+/* ==========================================================================
+   Cohesive Modern Action Button Styles (Glass Outline Glow Theme)
+   ========================================================================== */
+
+.dashboard-card .btn {
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    backdrop-filter: blur(4px);
 }
 
-.recharts-wrapper{
-    font-size:13px;
+/* Blue Glow Button (Goals) */
+.btn-glow-primary {
+    background: rgba(59, 130, 246, 0.12) !important;
+    color: #60a5fa !important;
+    border: 1px solid rgba(59, 130, 246, 0.35) !important;
+}
+.btn-glow-primary:hover {
+    background: rgba(59, 130, 246, 0.25) !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+    transform: translateY(-2px);
 }
 
-.border.rounded{
-    border:none !important;
-    border-radius:15px !important;
-    box-shadow:0 6px 18px rgba(0,0,0,.08);
-    transition:.3s;
+/* Amber/Orange Glow Button (Reminders & Investment Advisory) */
+.btn-glow-warning {
+    background: rgba(245, 158, 11, 0.12) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.35) !important;
+}
+.btn-glow-warning:hover {
+    background: rgba(245, 158, 11, 0.25) !important;
+    color: #ffffff !important;
+    border-color: #f59e0b !important;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    transform: translateY(-2px);
 }
 
-.border.rounded:hover{
-    transform:translateY(-5px);
+/* Red Glow Button (Notifications) */
+.btn-glow-danger {
+    background: rgba(239, 68, 68, 0.12) !important;
+    color: #fca5a5 !important;
+    border: 1px solid rgba(239, 68, 68, 0.35) !important;
+}
+.btn-glow-danger:hover {
+    background: rgba(239, 68, 68, 0.25) !important;
+    color: #ffffff !important;
+    border-color: #ef4444 !important;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+    transform: translateY(-2px);
 }
 
-h2{
-    font-weight:700;
-    color:#1e3a8a;
+/* Slate/Dark Glow Button (Monthly Reports) */
+.btn-glow-dark {
+    background: rgba(59, 130, 264, 0.12) !important;
+    color: #60a5f5 !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
+}
+.btn-glow-dark:hover {
+    background: rgba(148, 163, 184, 0.25) !important;
+    color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 4px 14px rgba(148, 163, 184, 0.25);
+    transform: translateY(-2px);
 }
 
-h5{
-    color:#495057;
+/* Custom Chart Tooltip Styling */
+.custom-chart-tooltip {
+    background: #0b0f17;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
-.btn-success,
-.btn-danger,
-.btn-primary,
-.btn-warning,
-.btn-dark{
-    transition:.3s;
-}
-
-.btn-success:hover,
-.btn-danger:hover,
-.btn-primary:hover,
-.btn-warning:hover,
-.btn-dark:hover{
-    transform:translateY(-2px);
+.custom-chart-tooltip .label {
+    font-weight: 600;
+    color: #f8fafc;
+    font-size: 0.85rem;
 }

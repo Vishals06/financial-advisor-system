@@ -1,405 +1,334 @@
-import { useEffect, useState } from "react";
-import Layout from "../../components/Layout/Layout";
-import { getReminders } from "../../services/reminderService";
-
-
-
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Calendar from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import "../../CSS/calenderColor.css";
 
-function FinancialPlanner() {
+import Layout from "../../components/Layout/Layout";
+import { getReminders } from "../../services/reminderService";
 
-    const [reminders, setReminders] = useState([]);
-
-    const [selectedDate, setSelectedDate] = useState(new Date());
-
-    useEffect(() => {
-        loadReminders();
-    }, []);
-
-const loadReminders = async () => {
-
-    console.log("loadReminders called");
-
-    try {
-
-        const data = await getReminders(); 
-
-console.log(JSON.stringify(data, null, 2));
-
-        setReminders(data);
-
-    } catch (error) {
-
-        console.log("ERROR:", error);
-
-    }
+const formatDate = (date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 };
 
-    const today = new Date();
+const formatCurrency = (value) =>
+  new Intl.NumberFormat("en-IN", {
+    maximumFractionDigits: 0,
+  }).format(value || 0);
 
-    const upcomingReminders = reminders.filter((item) => {
-        if (item.status === "PAID") return false;
-        return new Date(item.dueDate) >= today;
-    });
+function CalendarPanel({ reminders = [], selectedDate, setSelectedDate }) {
+  const selectedDateStr = formatDate(selectedDate);
+  const todayStr = formatDate(new Date());
+  const todayFocusReminders = reminders.filter((item) => {
+    if (item.status === "PAID") return false;
+    return item.dueDate >= todayStr;
+  });
 
-    const overdueReminders = reminders.filter((item) => {
-        if (item.status === "PAID") return false;
-        return new Date(item.dueDate) < today;
-    });
-
-    const emiReminders = reminders.filter(
-        (item) =>
-            item.type &&
-            item.type.toUpperCase().includes("EMI")
-    );
-
-    const billReminders = reminders.filter(
-        (item) =>
-            item.type &&
-            (
-                item.type.toUpperCase().includes("BILL") ||
-                item.type.toUpperCase().includes("ELECTRICITY") ||
-                item.type.toUpperCase().includes("WATER") ||
-                item.type.toUpperCase().includes("PHONE") ||
-                item.type.toUpperCase().includes("CREDIT")
-            )
-    );
-
-    const paidReminders = reminders.filter(
-        (item) => item.status === "PAID"
-    );
-
-    const todayReminders = reminders.filter((item) => {
-
-    const todayString =
-        today.getFullYear() +
-        "-" +
-        String(today.getMonth() + 1).padStart(2, "0") +
-        "-" +
-        String(today.getDate()).padStart(2, "0");
-
-    return item.dueDate === todayString;
-});
-
-
-
-const selectedDateReminders = reminders.filter((item) => {
-
-    const selected =
-        selectedDate.getFullYear() +
-        "-" +
-        String(selectedDate.getMonth() + 1).padStart(2, "0") +
-        "-" +
-        String(selectedDate.getDate()).padStart(2, "0");
-
-    return item.dueDate === selected;
-});
-
-
-
-    const totalUpcomingAmount = upcomingReminders.reduce(
-        (sum, item) => sum + Number(item.amount),
-        0
-    );
-
-const isSameDate = (date1, date2) => {
-
-    const d1 = new Date(date1);
-    const d2 = new Date(date2);
-
-    return (
-        d1.getFullYear() === d2.getFullYear() &&
-        d1.getMonth() === d2.getMonth() &&
-        d1.getDate() === d2.getDate()
-    );
-};
-
-
-
-const tileClassName = ({ date, view }) => {
-
+  const tileClassName = ({ date, view }) => {
     if (view !== "month") return null;
+    const calendarDate = formatDate(date);
+    const dayReminders = reminders.filter((item) => item.dueDate === calendarDate);
 
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    const calendarDate = `${year}-${month}-${day}`;
-
-    const reminder = reminders.find(
-        item => item.dueDate === calendarDate
-    );
-
-    if (!reminder) return null;
-
-    if (reminder.color === "BLUE") {
-        return "paid-date";
+    if (dayReminders.length > 0) {
+      const hasUnpaid = dayReminders.some((item) => item.status !== "PAID");
+      if (hasUnpaid) return "has-reminder-red";
+      return "has-reminder-green";
     }
+    return null;
+  };
 
-    return "pending-date";
-};
+  const tileContent = ({ date, view }) => {
+    if (view !== "month") return null;
+    const calendarDate = formatDate(date);
+    const dayReminders = reminders.filter((item) => item.dueDate === calendarDate);
 
-    return (
+    if (dayReminders.length > 0) {
+      return (
+        <div className="tile-tags-container">
+          {dayReminders.map((item, idx) => {
+            const isPaid = item.status === "PAID";
+            const tagColorClass = isPaid ? "green" : "red";
 
-        <Layout>
+            return (
+              <div key={idx} className={`tile-tag ${tagColorClass}`}>
+                <span className="dot">●</span>
+                <span className="type-label">{item.type || "Bill"}</span>
+                {item.amount && <span className="amount-label">₹{(Number(item.amount) / 1000).toFixed(1)}k</span>}
+              </div>
+            );
+          })}
+        </div>
+      );
+    }
+    return null;
+  };
 
-            <div className="container mt-4">
+  return (
+    <div className="d-flex flex-column gap-3">
+      <div className="fp-card card-accent-blue">
+        <div className="fp-card-title">
+          <i className="bi bi-calendar-week text-primary"></i>
+          Payment calendar
+        </div>
+        <div className="fp-calendar-wrapper">
+          <Calendar
+            value={selectedDate}
+            onChange={setSelectedDate}
+            tileClassName={tileClassName}
+            tileContent={tileContent}
+            prev2Label={null}
+            next2Label={null}
+          />
+        </div>
+      </div>
 
-                <h2 className="mb-1">
-                    <i className="bi bi-calendar-check me-2"></i>
-                    Financial Planner
-                </h2>
-
-                <p className="text-muted mb-4">
-                    Track EMIs, Bills and Upcoming Payments
-                </p>
-
-                <div className="row">
-                                    <div className="col-lg-8">
-
-<div className="card shadow mb-4">
-    <div className="card-body">
-
-        <h4 className="mb-3">
-            <i className="bi bi-calendar3 me-2"></i>
-            Payment Calendar
-        </h4>
-
-        <Calendar
-    value={selectedDate}
-    onChange={setSelectedDate}
-    tileClassName={tileClassName}
-/>
-
+      <div className="fp-card card-accent-amber">
+        <div className="fp-card-title">
+          <i className="bi bi-calendar-day text-warning"></i>
+          Today’s focus
+        </div>
+        <div className="fp-mini-panel fp-mini-panel-wide">
+          <i className="bi bi-wallet2 text-warning fs-4"></i>
+          <div className="text-secondary small">
+            {todayFocusReminders.length > 0
+              ? `${todayFocusReminders.length} payment(s) ahead`
+              : "No reminders for today."}
+          </div>
+        </div>
+      </div>
     </div>
-</div>
+  );
+}
 
+function MetricsPanel({ reminders = [], selectedDate }) {
+  const todayStr = formatDate(new Date());
+  const selectedDateStr = formatDate(selectedDate);
+  const selectedReminders = reminders.filter((item) => item.dueDate === selectedDateStr);
 
+  const upcomingReminders = reminders.filter((item) => {
+    if (item.status === "PAID") return false;
+    return item.dueDate >= todayStr;
+  });
 
+  const overdueReminders = reminders.filter((item) => {
+    if (item.status === "PAID") return false;
+    return item.dueDate < todayStr;
+  });
 
-<div className="card shadow mb-4">
+  const emiReminders = reminders.filter((item) => item.type?.toUpperCase().includes("EMI"));
+  const billReminders = reminders.filter((item) => item.type?.toUpperCase().includes("BILL"));
 
-    <div className="card-body">
+  const totalUpcomingAmount = upcomingReminders.reduce((sum, item) => sum + Number(item.amount || 0), 0);
 
-        <h4 className="mb-3">
-            <i className="bi bi-calendar-date me-2"></i>
-            Reminders for Selected Date
-        </h4>
-
-        {selectedDateReminders.length === 0 ? (
-
-            <p className="text-muted">
-                No reminders on this date.
-            </p>
-
-        ) : (
-
-            <table className="table table-bordered">
-
-                <thead>
-                    <tr>
-                        <th>Title</th>
-                        <th>Amount</th>
-                        <th>Type</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    {selectedDateReminders.map((item) => (
-
-                        <tr key={item.reminderId}>
-
-                            <td>{item.title}</td>
-
-                            <td>₹ {item.amount}</td>
-
-                            <td>{item.type}</td>
-
-                            <td>
-
-                                <span
-                                    className={`badge ${
-                                        item.status === "PAID"
-                                            ? "bg-success"
-                                            : "bg-warning text-dark"
-                                    }`}
-                                >
-                                    {item.status}
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-                    ))}
-
-                </tbody>
-
-            </table>
-
-        )}
-
-    </div>
-
-</div>
-
-
-
-                        <div className="card shadow mb-4">
-                            <div className="card-body">
-
-                                <h4 className="mb-3">
-                                    <i className="bi bi-calendar-event me-2"></i>
-                                    Today's Reminders
-                                </h4>
-
-                                {todayReminders.length === 0 ? (
-                                    <p className="text-muted">
-                                        No reminders for today.
-                                    </p>
-                                ) : (
-                                    <table className="table table-bordered">
-                                        <thead>
-                                            <tr>
-                                                <th>Title</th>
-                                                <th>Amount</th>
-                                                <th>Due Date</th>
-                                                <th>Type</th>
-                                                <th>Status</th>
-                                            </tr>
-                                        </thead>
-
-                                        <tbody>
-
-                                            {todayReminders.map((item) => (
-                                                <tr key={item.reminderId}>
-                                                    <td>{item.title}</td>
-                                                    <td>₹ {item.amount}</td>
-                                                    <td>{item.dueDate}</td>
-                                                    <td>{item.type}</td>
-                                                    <td>
-                                                        <span
-                                                            className={`badge ${
-                                                                item.status === "PAID"
-                                                                    ? "bg-success"
-                                                                    : "bg-warning"
-                                                            }`}
-                                                        >
-                                                            {item.status}
-                                                        </span>
-                                                    </td>
-                                                </tr>
-                                            ))}
-
-                                        </tbody>
-                                    </table>
-                                )}
-
-                            </div>
-                        </div>
-
-                        <div className="card shadow">
-                            <div className="card-body">
-
-                                <h4 className="mb-3">
-                                    <i className="bi bi-clock-history me-2"></i>
-                                    Upcoming Payments
-                                </h4>
-
-                                {upcomingReminders.length === 0 ? (
-                                    <p className="text-muted">
-                                        No upcoming payments.
-                                    </p>
-                                ) : (
-                                    <table className="table table-hover">
-
-                                        <thead>
-                                            <tr>
-                                                <th>Title</th>
-                                                <th>Amount</th>
-                                                <th>Due Date</th>
-                                                <th>Type</th>
-                                            </tr>
-                                        </thead>
-
-                                        <tbody>
-
-                                            {upcomingReminders.map((item) => (
-                                                <tr key={item.reminderId}>
-                                                    <td>{item.title}</td>
-                                                    <td>₹ {item.amount}</td>
-                                                    <td>{item.dueDate}</td>
-                                                    <td>{item.type}</td>
-                                                </tr>
-                                            ))}
-
-                                        </tbody>
-
-                                    </table>
-                                )}
-
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div className="col-lg-4">
-
-                        <div className="card shadow mb-3 text-center">
-                            <div className="card-body">
-                                <i className="bi bi-credit-card fs-1 text-danger"></i>
-                                <h3 className="mt-3">{emiReminders.length}</h3>
-                                <p>EMIs</p>
-                            </div>
-                        </div>
-
-                        <div className="card shadow mb-3 text-center">
-                            <div className="card-body">
-                                <i className="bi bi-receipt fs-1 text-warning"></i>
-                                <h3 className="mt-3">{billReminders.length}</h3>
-                                <p>Bills</p>
-                            </div>
-                        </div>
-
-                        <div className="card shadow mb-3 text-center">
-                            <div className="card-body">
-                                <i className="bi bi-exclamation-triangle-fill fs-1 text-danger"></i>
-                                <h3 className="mt-3">{overdueReminders.length}</h3>
-                                <p>Overdue Payments</p>
-                            </div>
-                        </div>
-
-                        <div className="card shadow mb-3 text-center">
-                            <div className="card-body">
-                                <i className="bi bi-check-circle-fill fs-1 text-success"></i>
-                                <h3 className="mt-3">{paidReminders.length}</h3>
-                                <p>Completed</p>
-                            </div>
-                        </div>
-
-                        <div className="card shadow text-center">
-                            <div className="card-body">
-                                <i className="bi bi-wallet2 fs-1 text-primary"></i>
-                                <h3 className="mt-3">
-                                    ₹ {totalUpcomingAmount.toFixed(2)}
-                                </h3>
-                                <p>Total Upcoming Amount</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
+  return (
+    <div className="d-flex flex-column gap-3">
+      <div className="fp-card card-accent-multi">
+        <div className="fp-card-title">Financial pulse</div>
+        <div className="row g-3 align-items-center">
+          <div className="col-6">
+            <div className="metric-badge badge-red">
+              <div className="overview-stat-val text-danger">{overdueReminders.length}</div>
+              <div className="overview-stat-lbl">Overdue</div>
             </div>
+          </div>
+          <div className="col-6">
+            <div className="metric-badge badge-amber">
+              <div className="overview-stat-val text-warning">{billReminders.length}</div>
+              <div className="overview-stat-lbl">Bills</div>
+            </div>
+          </div>
+          <div className="col-6">
+            <div className="metric-badge badge-emerald">
+              <div className="overview-stat-val text-success">{emiReminders.length}</div>
+              <div className="overview-stat-lbl">EMIs</div>
+            </div>
+          </div>
+          <div className="col-6">
+            <div className="metric-badge badge-cyan">
+              <div className="overview-stat-val text-cyan">₹ {formatCurrency(totalUpcomingAmount)}</div>
+              <div className="overview-stat-lbl">Upcoming</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        </Layout>
+      <div className="row g-2">
+        <div className="col-12">
+          <div className="fp-card fp-card-large card-accent-purple h-100">
+            <div className="fp-card-title">
+              <i className="bi bi-calendar-event text-info"></i>
+              Focus for {selectedDateStr}
+            </div>
+            <div className="row g-2">
+              {selectedReminders.length === 0 ? (
+                <div className="col-12 fp-empty-state">
+                  Nothing is scheduled for this day yet.
+                </div>
+              ) : (
+                selectedReminders.map((item, idx) => {
+                  const isEMI = item.type?.toUpperCase().includes("EMI");
+                  const isOverdue = item.dueDate < todayStr && item.status !== "PAID";
 
-    );
+                  return (
+                    <div className="col-md-6" key={item.id || idx}>
+                      <div className={`focus-card ${isOverdue ? "focus-overdue" : ""}`}>
+                        <div className="d-flex align-items-center gap-2 overflow-hidden">
+                          <div className={`focus-icon-box ${isOverdue ? "red" : isEMI ? "blue" : "yellow"}`}>
+                            <i className={`bi ${isEMI ? "bi-credit-card-fill" : "bi-receipt-cutoff"}`}></i>
+                          </div>
+                          <div className="overflow-hidden">
+                            <div className="fw-bold text-white small text-truncate">
+                              {item.title || (isEMI ? "EMI payment" : "Bill payment")}
+                            </div>
+                            <div className="text-secondary text-truncate" style={{ fontSize: "0.72rem" }}>
+                              {item.amount ? `₹ ${item.amount}` : "Amount"}{" "}
+                              <span className={isOverdue ? "text-danger ms-1" : "text-emerald ms-1"}>
+                                {isOverdue ? "Overdue" : `Due ${item.dueDate.slice(5)}`}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <i className="bi bi-chevron-right text-secondary small flex-shrink-0 ms-1"></i>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="col-12">
+          <div className="fp-card fp-card-large card-accent-blue h-100">
+            <div className="fp-card-title">
+              <i className="bi bi-clock-history text-primary"></i> Upcoming payments
+            </div>
+            <div className="table-responsive fp-table-wrap">
+              <table className="fp-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Due</th>
+                    <th>Type</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {upcomingReminders.length === 0 ? (
+                    <tr>
+                      <td colSpan="4" className="text-center text-secondary py-2">
+                        No upcoming payments
+                      </td>
+                    </tr>
+                  ) : (
+                    upcomingReminders.map((item, idx) => (
+                      <tr key={item.id || idx}>
+                        <td className="text-truncate" style={{ maxWidth: "70px" }}>{item.title || "N/A"}</td>
+                        <td style={{ fontWeight: 600, color: "#38bdf8" }}>₹ {item.amount}</td>
+                        <td style={{ color: "#94a3b8" }}>{item.dueDate}</td>
+                        <td>
+                          <span className="badge bg-indigo-subtle text-indigo" style={{ fontSize: "0.65rem" }}>
+                            {item.type || "emi"}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FinancialPlanner() {
+  const [reminders, setReminders] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
+  useEffect(() => {
+    loadReminders();
+  }, []);
+
+  const loadReminders = async () => {
+    try {
+      const data = await getReminders();
+      setReminders(data || []);
+    } catch (error) {
+      console.log("Error loading reminders:", error);
+    }
+  };
+
+  const upcomingCount = reminders.filter((item) => item.status !== "PAID" && item.dueDate >= formatDate(new Date())).length;
+  const totalAmount = reminders.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+  const nextDue = 5;
+
+  return (
+    <Layout>
+      <div className="fp-dashboard">
+        <div className="fp-header-top">
+          <div>
+            <h2 className="fp-page-title">
+              <i className="bi bi-check2-square me-2 text-primary"></i>
+              Financial planner
+            </h2>
+            <p className="fp-subtitle">A calm, structured view of your income, reminders, goals, and due dates.</p>
+          </div>
+
+          <div className="fp-user-profile">
+            <i className="bi bi-bell text-secondary me-2"></i>
+            <i className="bi bi-gear text-secondary"></i>
+          </div>
+        </div>
+
+        <div className="fp-hero-card">
+          <div className="fp-hero-content">
+            <div>
+              <span className="fp-pill">Planning snapshot</span>
+              <h3>Stay ahead of every bill and goal.</h3>
+              <p>Track reminders, EMIs, and future payments in one beautifully organized dashboard.</p>
+            </div>
+            <div className="fp-hero-actions">
+              <Link to="/reminders" className="fp-action-btn primary">+ Add reminder</Link>
+              <Link to="/goals" className="fp-action-btn secondary">Review goals</Link>
+            </div>
+          </div>
+
+          <div className="fp-stats-grid">
+            <div className="fp-stat-card">
+              <span className="fp-stat-label">Upcoming</span>
+              <strong>{upcomingCount}</strong>
+              <small>payments this month</small>
+            </div>
+            <div className="fp-stat-card">
+              <span className="fp-stat-label">Next due</span>
+              <strong>{nextDue}</strong>
+              <small>keep your calendar visible</small>
+            </div>
+            <div className="fp-stat-card">
+              <span className="fp-stat-label">Tracked value</span>
+              <strong>₹ {formatCurrency(totalAmount)}</strong>
+              <small>across reminders</small>
+            </div>
+          </div>
+        </div>
+
+        <div className="row g-3">
+          <div className="col-xl-7 col-lg-12">
+            <CalendarPanel reminders={reminders} selectedDate={selectedDate} setSelectedDate={setSelectedDate} />
+          </div>
+          <div className="col-xl-5 col-lg-12">
+            <MetricsPanel reminders={reminders} selectedDate={selectedDate} />
+          </div>
+        </div>
+      </div>
+    </Layout>
+  );
 }
 
 export default FinancialPlanner;

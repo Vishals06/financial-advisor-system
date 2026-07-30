@@ -1,11 +1,26 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "../../CSS/Navbar.css";
 
 function Navbar() {
 
     const navigate = useNavigate();
+    const location = useLocation();
 
     const fullName = localStorage.getItem("fullName");
+
+    const pageTitles = {
+        "/dashboard": { title: "Dashboard", subtitle: "Overview of your financial health" },
+        "/planner": { title: "Financial Planner", subtitle: "Upcoming payments and planning view" },
+        "/income": { title: "Income", subtitle: "Track monthly and recurring income" },
+        "/expense": { title: "Expense", subtitle: "Review spending and categories" },
+        "/goals": { title: "Goals", subtitle: "Monitor progress toward your targets" },
+        "/investment": { title: "Investment", subtitle: "Recommendations and portfolio focus" },
+        "/reports": { title: "Reports", subtitle: "Insights and analysis" },
+        "/reminders": { title: "Reminders", subtitle: "Bills, EMIs, and follow-ups" },
+        "/notifications": { title: "Notifications", subtitle: "Recent updates and alerts" },
+    };
+
+    const activePage = pageTitles[location.pathname] || { title: "FinTrack", subtitle: "Smart financial dashboard" };
 
     const logout = () => {
         localStorage.removeItem("token");
@@ -22,11 +37,14 @@ function Navbar() {
 
             <div className="container-fluid">
 
-                <div>
+                <div className="navbar-page-heading">
 
                     <h4 className="navbar-title mb-0">
-                        Dashboard
+                        {activePage.title}
                     </h4>
+                    <span className="navbar-subtitle">
+                        {activePage.subtitle}
+                    </span>
 
                 </div>
 
